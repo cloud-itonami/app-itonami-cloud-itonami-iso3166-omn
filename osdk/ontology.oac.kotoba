@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-omn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.omanmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-omn")
+  (:iri-base "https://itonami.cloud/ns/oman-market-entry-compliance#")
+
+  (class :oman-market-entry-compliance/CommercialRegistrationEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:oman-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :oman-market-entry-compliance/entityId)
+    (:required [:oman-market-entry-compliance/entityId :oman-market-entry-compliance/commercialRegistrationNumber :oman-market-entry-compliance/legalForm :oman-market-entry-compliance/registrationDate :oman-market-entry-compliance/isActive :oman-market-entry-compliance/vatinNumber])
+    (:invariant "All seven governor checks must pass in priority order; hard violations cannot be overridden by any approver.")
+    (:meaning "governor"))
+
+  (class :oman-market-entry-compliance/TenderProject
+    (:extends [:kotoba/Resource])
+    (:implements [:oman-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :oman-market-entry-compliance/projectId)
+    (:required [:oman-market-entry-compliance/projectId :oman-market-entry-compliance/tenderNumber :oman-market-entry-compliance/projectTitle :oman-market-entry-compliance/estimatedValue :oman-market-entry-compliance/publicationDate :oman-market-entry-compliance/localContentRequirement])
+    (:invariant "Application phase transitions must follow the directed graph: intake -> advise -> govern -> decide -> (commit | hold).")
+    (:meaning "workflow-state"))
+
+  (class :oman-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:oman-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :oman-market-entry-compliance/provisionId)
+    (:required [:oman-market-entry-compliance/provisionId :oman-market-entry-compliance/royalDecreeNumber :oman-market-entry-compliance/articleNumber :oman-market-entry-compliance/statuteTitle :oman-market-entry-compliance/effectiveDate :oman-market-entry-compliance/isMandatory :oman-market-entry-compliance/checkId])
+    (:invariant "Every governor check result must cite at least one StatuteProvision as its legal basis.")
+    (:meaning "evidence"))
+
+  (class :oman-market-entry-compliance/ComplianceGovernorCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:oman-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :oman-market-entry-compliance/checkId)
+    (:required [:oman-market-entry-compliance/checkId :oman-market-entry-compliance/checkName :oman-market-entry-compliance/priority :oman-market-entry-compliance/isHardViolation :oman-market-entry-compliance/lastEvaluatedAt :oman-market-entry-compliance/passRate :oman-market-entry-compliance/applicationId])
+    (:invariant "Labour Law Royal Decree 53/2023 Omanisation ratios must be verified before tender award.")
+    (:meaning "compliance-domain"))
+
+  (class :oman-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:oman-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :oman-market-entry-compliance/applicationId)
+    (:required [:oman-market-entry-compliance/applicationId :oman-market-entry-compliance/applicantEntityId :oman-market-entry-compliance/submissionDate :oman-market-entry-compliance/currentPhase :oman-market-entry-compliance/governorVerdict :oman-market-entry-compliance/requiresApproval :oman-market-entry-compliance/entityId :oman-market-entry-compliance/projectId])
+    (:invariant "VATIN must be validated against the CR number via the tms.taxoman.gov.om e-service before commit.")
+    (:meaning "validation"))
+
+  (class :oman-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:oman-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :oman-market-entry-compliance/ledgerEntryId)
+    (:required [:oman-market-entry-compliance/ledgerEntryId :oman-market-entry-compliance/applicationId :oman-market-entry-compliance/eventTimestamp :oman-market-entry-compliance/eventType :oman-market-entry-compliance/actorId :oman-market-entry-compliance/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable append-only record in the compliance audit ledger."))
+
+  (relation :oman-market-entry-compliance/entityRegistration
+    (:from :oman-market-entry-compliance/CommercialRegistrationEntity)
+    (:to :oman-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :oman-market-entry-compliance/entityId))
+
+  (relation :oman-market-entry-compliance/applicationGovernorCheck
+    (:from :oman-market-entry-compliance/MarketEntryApplication)
+    (:to :oman-market-entry-compliance/ComplianceGovernorCheck)
+    (:foreign-key :oman-market-entry-compliance/applicationId))
+
+  (relation :oman-market-entry-compliance/checkStatuteBasis
+    (:from :oman-market-entry-compliance/ComplianceGovernorCheck)
+    (:to :oman-market-entry-compliance/StatuteProvision)
+    (:foreign-key :oman-market-entry-compliance/checkId))
+
+  (relation :oman-market-entry-compliance/applicationAuditTrail
+    (:from :oman-market-entry-compliance/MarketEntryApplication)
+    (:to :oman-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :oman-market-entry-compliance/applicationId))
+
+  (relation :oman-market-entry-compliance/tenderProjectApplication
+    (:from :oman-market-entry-compliance/TenderProject)
+    (:to :oman-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :oman-market-entry-compliance/projectId))
+
+  (action :oman-market-entry-compliance/submit-market-entry-application
+    (:target :oman-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry application and initiates the StateGraph pipeline at the intake phase."))
+
+  (action :oman-market-entry-compliance/run-governor-check
+    (:target :oman-market-entry-compliance/ComplianceGovernorCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a single compliance governor check against the current application state and records the result."))
+
+  (action :oman-market-entry-compliance/approve-application
+    (:target :oman-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human approver overrides a soft violation and approves the application for commit."))
+
+  (action :oman-market-entry-compliance/hold-application
+    (:target :oman-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Places the application in hold state pending additional evidence or clarification."))
+
+  (action :oman-market-entry-compliance/seal-audit-entry
+    (:target :oman-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification."))
+
+)
