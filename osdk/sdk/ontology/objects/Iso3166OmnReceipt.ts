@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
+import type { Iso3166OmnSchemeEntry } from './Iso3166OmnSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommercialRegistrationEntity {
+export namespace Iso3166OmnReceipt {
   export type PropertyKeys =
-    | 'commercialRegistrationNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'legalForm'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vatinNumber';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applications: MarketEntryApplication.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166OmnSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommercialRegistrationNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commercialRegistrationNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace CommercialRegistrationEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace CommercialRegistrationEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalForm'
+     *   display name: 'ReceiptId'
      */
-    readonly legalForm: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace CommercialRegistrationEntity {
     /**
      *   property status: active
      *
-     *   display name: 'VatinNumber'
+     *   display name: 'VerifiedAt'
      */
-    readonly vatinNumber: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommercialRegistrationEntity, CommercialRegistrationEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166OmnReceipt, Iso3166OmnReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommercialRegistrationEntity.Props = keyof CommercialRegistrationEntity.Props,
-  > = $Osdk.Instance<CommercialRegistrationEntity, OPTIONS, K>;
+    K extends keyof Iso3166OmnReceipt.Props = keyof Iso3166OmnReceipt.Props,
+  > = $Osdk.Instance<Iso3166OmnReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommercialRegistrationEntity.Props = keyof CommercialRegistrationEntity.Props,
+    K extends keyof Iso3166OmnReceipt.Props = keyof Iso3166OmnReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommercialRegistrationEntity extends $ObjectTypeDefinition {
+export interface Iso3166OmnReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommercialRegistrationEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166OmnReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommercialRegistrationEntity.ObjectSet;
-    props: CommercialRegistrationEntity.Props;
-    linksType: CommercialRegistrationEntity.Links;
-    strictProps: CommercialRegistrationEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CommercialRegistrationEntity';
-    description: 'A business entity registered under Invest Easy / MOCIIP with a valid Oman commercial registration number.';
-    displayName: 'Commercial Registration Entity';
+    objectSet: Iso3166OmnReceipt.ObjectSet;
+    props: Iso3166OmnReceipt.Props;
+    linksType: Iso3166OmnReceipt.Links;
+    strictProps: Iso3166OmnReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166OmnReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-OMN.';
+    displayName: 'ISO3166-OMN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface CommercialRegistrationEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applications: $ObjectMetadata.Link<MarketEntryApplication, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166OmnSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommercialRegistrationNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      commercialRegistrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface CommercialRegistrationEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface CommercialRegistrationEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalForm'
+       *   display name: 'ReceiptId'
        */
-      legalForm: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,27 +253,25 @@ export interface CommercialRegistrationEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VatinNumber'
+       *   display name: 'VerifiedAt'
        */
-      vatinNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CommercialRegistrationEntity';
+    rid: 'ri.Iso3166OmnReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommercialRegistrationEntity = {
+export const Iso3166OmnReceipt = {
   type: 'object',
-  apiName: 'CommercialRegistrationEntity',
+  apiName: 'Iso3166OmnReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommercialRegistrationEntity',
+    rid: 'ri.Iso3166OmnReceipt',
   },
-} satisfies CommercialRegistrationEntity & {
-  internalDoNotUseMetadata: { rid: string };
-} as CommercialRegistrationEntity;
+} satisfies Iso3166OmnReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166OmnReceipt;

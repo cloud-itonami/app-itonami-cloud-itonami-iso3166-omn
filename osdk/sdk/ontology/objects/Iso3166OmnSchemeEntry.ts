@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
-import type { StatuteProvision } from './StatuteProvision.js';
+import type { Iso3166OmnConceptNode } from './Iso3166OmnConceptNode.js';
+import type { Iso3166OmnReceipt } from './Iso3166OmnReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernorCheck {
+export namespace Iso3166OmnSchemeEntry {
   export type PropertyKeys =
-    | 'applicationId'
-    | 'checkId'
-    | 'checkName'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHardViolation'
-    | 'lastEvaluatedAt'
-    | 'passRate'
-    | 'priority'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly application: $SingleLinkAccessor<MarketEntryApplication>;
-    readonly statuteProvisions: StatuteProvision.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166OmnConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166OmnReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly applicationId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckName'
+     *   display name: 'CodebookDigest'
      */
-    readonly checkName: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +88,33 @@ export namespace ComplianceGovernorCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsHardViolation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHardViolation: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassRate'
+     *   display name: 'RevisionLabel'
      */
-    readonly passRate: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'SchemeCode'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace ComplianceGovernorCheck {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernorCheck, ComplianceGovernorCheck.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166OmnSchemeEntry, Iso3166OmnSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorCheck.Props = keyof ComplianceGovernorCheck.Props,
-  > = $Osdk.Instance<ComplianceGovernorCheck, OPTIONS, K>;
+    K extends keyof Iso3166OmnSchemeEntry.Props = keyof Iso3166OmnSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166OmnSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorCheck.Props = keyof ComplianceGovernorCheck.Props,
+    K extends keyof Iso3166OmnSchemeEntry.Props = keyof Iso3166OmnSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
+export interface Iso3166OmnSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernorCheck';
-  primaryKeyApiName: 'checkId';
+  apiName: 'Iso3166OmnSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernorCheck.ObjectSet;
-    props: ComplianceGovernorCheck.Props;
-    linksType: ComplianceGovernorCheck.Links;
-    strictProps: ComplianceGovernorCheck.StrictProps;
-    requiredProps: 'checkId';
-    apiName: 'ComplianceGovernorCheck';
-    description: 'A single check within the seven-check Market-Entry Compliance Governor pipeline.';
-    displayName: 'Compliance Governor Check';
+    objectSet: Iso3166OmnSchemeEntry.ObjectSet;
+    props: Iso3166OmnSchemeEntry.Props;
+    linksType: Iso3166OmnSchemeEntry.Links;
+    strictProps: Iso3166OmnSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166OmnSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-OMN).';
+    displayName: 'ISO3166-OMN Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +166,39 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      application: $ObjectMetadata.Link<MarketEntryApplication, false>;
-      statuteProvisions: $ObjectMetadata.Link<StatuteProvision, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166OmnConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166OmnReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationId'
+       *   display name: 'CanonicalParentScheme'
        */
-      applicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckName'
+       *   display name: 'CodebookDigest'
        */
-      checkName: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +226,33 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHardViolation'
+       *   display name: 'OntologyVerificationState'
        */
-      isHardViolation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassRate'
+       *   display name: 'RevisionLabel'
        */
-      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'SchemeCode'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernorCheck';
+    rid: 'ri.Iso3166OmnSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'checkId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernorCheck = {
+export const Iso3166OmnSchemeEntry = {
   type: 'object',
-  apiName: 'ComplianceGovernorCheck',
+  apiName: 'Iso3166OmnSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernorCheck',
+    rid: 'ri.Iso3166OmnSchemeEntry',
   },
-} satisfies ComplianceGovernorCheck & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernorCheck;
+} satisfies Iso3166OmnSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166OmnSchemeEntry;
